@@ -1,0 +1,72 @@
+namespace ObjektRT.std.Generics;
+import __builtin.std;
+
+// LIFO stack. Iterable: enumerates from the top of the stack down
+// (most recently pushed first), like .NET's Stack<T> — so both
+// `for (x in stack)` and `for (x : stack)` work via the pattern.
+Contract Stack<T> {
+    private items: T[];
+    private count: int;
+
+    constructor() {
+        this.items = new T[16];
+        this.count = 0;
+    }
+
+    fn Push(value: T) {
+        if (this.count == this.items.Count) {
+            var newlen: int = this.items.Count * 2;
+            var newarr: T[] = new T[newlen];
+            Array.Copy(this.items, 0, newarr, 0, this.count);
+            this.items = newarr;
+        }
+        this.items[this.count] = value;
+        this.count += 1;
+    }
+
+    fn Pop() -> T {
+        if (this.count == 0) {
+            throw "empty stack";
+        }
+        this.count = this.count - 1;
+        return this.items[this.count];
+    }
+
+    fn Peek() -> T {
+        if (this.count == 0) {
+            throw "empty stack";
+        }
+        return this.items[this.count - 1];
+    }
+
+    fn Count() -> int {
+        return this.count;
+    }
+
+    fn GetEnumerator() -> StackEnumerator<T> {
+        return new StackEnumerator<T>(this.items, this.count);
+    }
+}
+
+/// Enumerator for Stack<T>: walks the backing array from the top down.
+/// The element count is snapshotted at creation (pushing during
+/// enumeration does not affect the walk).
+Contract StackEnumerator<T> {
+    private items: T[];
+    private pos: int;
+
+    constructor(items: T[], count: int) {
+        this.items = items;
+        this.pos = count;
+    }
+
+    fn MoveNext() -> bool {
+        if (this.pos <= 0) { return false; }
+        this.pos = this.pos - 1;
+        return true;
+    }
+
+    fn Current() -> T {
+        return this.items[this.pos];
+    }
+}

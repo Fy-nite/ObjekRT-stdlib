@@ -1,7 +1,10 @@
 namespace ObjektRT.std.Generics;
 import __builtin.std;
 // Type-safe generic list contract.
-// Materialized at runtime: ValueList<int>, ValueList<Value>, etc.
+// Materialized at runtime: List<int>, List<string>, etc.
+// Iterable: implements the enumerator pattern (GetEnumerator ->
+// ListEnumerator<T>), so `for (x in list)` and `for (x : list)` work
+// through the compiler's pattern-based foreach, like any user type.
 Contract List<T> {
     private items: T[];
     private count: int;
@@ -30,7 +33,7 @@ Contract List<T> {
 
     fn Print()
     {
-        for (var i = 0; i < this.items.Count; i+=1)
+        for (var i = 0; i < this.count; i += 1)
         {
             IO.Println(Convert.ToString(items[i]));
         }
@@ -38,13 +41,19 @@ Contract List<T> {
 
     fn Add(value: T) {
         if (this.count == this.items.Count) {
-            var newlen: int = count * 2;
+            var newlen: int = this.items.Count * 2;
             var newarr: T[] = new T[newlen];
-            Array.Copy(items,0,newarr,0,this.count);
+            Array.Copy(this.items, 0, newarr, 0, this.count);
             this.items = newarr;
         }
         this.items[this.count] = value;
         this.count += 1;
+    }
+
+    fn AddRange(values: T[]) {
+        for (var i = 0; i < values.Count; i += 1) {
+            this.Add(values[i]);
+        }
     }
 
     fn Count() -> int {
@@ -57,23 +66,22 @@ Contract List<T> {
         }
         this.count = this.count - 1;
     }
+
+    fn First() -> T {
+        return Get(0);
+    }
+
     fn Last() -> T {
-        return Get(items.Count - 1);
-    }
-    
-    fn Do(func: (T) -> T) { 
-        func(this);
+        return Get(this.count - 1);
     }
 
-    fn AddRange(items: T[]) {
-         if (this.count == this.items.Count) {
-            var newlen: int = count * 2;
-            var newarr: T[] = new T[newlen];
-            Array.Copy(items,0,newarr,0,this.count);
-            this.items = newarr;
+    fn ForEach(action: (T) -> void) {
+        for (var i = 0; i < this.count; i += 1) {
+            action(this.items[i]);
         }
-        
-        this.count += 1;
     }
 
+    fn GetEnumerator() -> ListEnumerator<T> {
+        return new ListEnumerator<T>(this);
+    }
 }

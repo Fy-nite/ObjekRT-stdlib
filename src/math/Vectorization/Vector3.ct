@@ -1,0 +1,16 @@
+namespace ObjektRT.std;
+import "../../Derive/Derive.ct";
+
+<Derive(ToString, Equatable, MathOps)>
+Contract Vector3
+{
+    public x:int;
+    public y:int;
+    public z:int;
+    constructor(_X:int, _Y:int, _Z:int)
+    {
+        x = _X;
+        y = _Y;
+        z = _Z;
+    }
+}

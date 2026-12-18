@@ -1,0 +1,23 @@
+namespace ObjektRT.std.Generics;
+
+/// Enumerator for List<T>, created by List<T>.GetEnumerator().
+/// Standard pattern: MoveNext() advances and reports whether Current()
+/// is valid; Current() reads the element at the current position.
+Contract ListEnumerator<T> {
+    private list: List<T>;
+    private idx: int;
+
+    constructor(list: List<T>) {
+        this.list = list;
+        this.idx = 0 - 1;
+    }
+
+    fn MoveNext() -> bool {
+        this.idx = this.idx + 1;
+        return this.idx < this.list.Count();
+    }
+
+    fn Current() -> T {
+        return this.list.Get(this.idx);
+    }
+}

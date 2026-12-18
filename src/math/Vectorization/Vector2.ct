@@ -1,4 +1,7 @@
 namespace ObjektRT.std;
+import "../../Derive/Derive.ct";
+
+<Derive(ToString, Equatable, MathOps)>
 Contract Vector2
 {
     public x:int;
@@ -8,25 +11,4 @@ Contract Vector2
         x = _X;
         y = _Y;
     }
-
-    let Add: Vector2 = fn (a: Vector2, b: Vector2) -> {
-        a.x += b.x;
-        a.y += b.y;
-        return a;
-    };
-    let Sub: Vector2 = fn (a: Vector2, b: Vector2) -> {
-        a.x -= b.x;
-        a.y -= b.y;
-        return a;
-    };
-    let Mul: Vector2 = fn (a: Vector2, b: Vector2) -> {
-        a.x -= b.x;
-        a.y -= b.y;
-        return a;
-    };
-    let Div: Vector2 = fn (a: Vector2, b: Vector2) -> {
-        a.x -= b.x;
-        a.y -= b.y;
-        return a;
-    };
 }

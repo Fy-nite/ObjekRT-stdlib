@@ -1,0 +1,21 @@
+namespace ObjektRT.std.Generics;
+
+/// Enumerator protocol interfaces — the .NET IEnumerable<T>/IEnumerator<T>
+/// shape, as bodyless contracts (Contract's interface idiom).
+///
+/// Iteration is pattern-based: the compiler's for-in/foreach only needs
+/// GetEnumerator()/MoveNext()/Current() to exist on the types, so
+/// contracts implement this shape structurally today (see List<T>,
+/// Stack<T>, Stream<T>). Explicit derivation
+/// (`Contract Bag<T> : IEnumerable<T>`) additionally needs generic base
+/// types in the parser, which is not supported yet — these declarations
+/// pin the names/signatures for when generic bases land, at which point
+/// the collections above will derive from them.
+Contract IEnumerator<T> {
+    fn MoveNext() -> bool;
+    fn Current() -> T;
+}
+
+Contract IEnumerable<T> {
+    fn GetEnumerator() -> IEnumerator<T>;
+}

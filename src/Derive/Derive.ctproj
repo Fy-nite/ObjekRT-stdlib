@@ -1,0 +1,18 @@
+{
+  "Name": "ObjektRT.Derive",
+  "Type": "lib",
+  "Sources": ["*.ct"],
+  "Namespace": "ObjektRT.Derive",
+  "Output": "bin",
+  "Version": "0.1.0",
+  "Author": "charlie-san, Finite",
+  "Description": "Contract-written derive generators: ToString, Equatable, Duplicate; composable through <Derive(...)> and custom compile-time hooks",
+  "License": "MIT",
+  "Tags": [
+    "library",
+    "ObjektRT",
+    "derive",
+    "generators"
+  ],
+  "Dependencies": null
+}

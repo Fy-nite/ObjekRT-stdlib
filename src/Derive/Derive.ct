@@ -1,0 +1,217 @@
+namespace ObjektRT.Derive;
+import __builtin.std;
+import __builtin.compile;
+
+/// Marks a field to be ignored by derive generators.
+Contract Skip : Attribute { }
+
+/// Trait-style interface contracts implemented by the corresponding derives.
+Contract HasToString {
+    fn to_string() -> string;
+}
+
+Contract HasEquality {
+    fn equals(other: object) -> bool;
+}
+
+Contract HasDuplicate {
+    fn duplicate() -> object;
+}
+
+/// Shared in-Contract derive generators. Everything here is ordinary Contract
+/// code running inside the compile-time hook VM; custom derives can call these
+/// helpers or implement their own generators with Compile.*.
+Contract DeriveSupport {
+    static fn IsSkipped(index: int) -> bool {
+        if (Compile.TargetFieldIsStatic(index)) { return true; }
+        if (Compile.TargetFieldHasAttribute(index, "Skip")) { return true; }
+        return false;
+    }
+
+    static fn TypeUse() -> string {
+        var typeName = Compile.TargetName();
+        var count = Compile.TargetTypeParameterCount();
+        if (count == 0) { return typeName; }
+        var result = typeName + "<";
+        for (var i: int = 0; i < count; i += 1) {
+            if (i > 0) { result = result + ", "; }
+            result = result + Compile.TargetTypeParameterName(i);
+        }
+        return result + ">";
+    }
+
+    static fn FieldValueExpr(index: int) -> string {
+        var typeName = Compile.TargetFieldType(index);
+        var fieldExpr = "this." + Compile.TargetFieldName(index);
+        if (typeName == "string") {
+            return fieldExpr;
+        }
+        if (typeName == "int" || typeName == "int32") {
+            return "Convert.ToString(" + fieldExpr + ")";
+        }
+        if (typeName == "int64" || typeName == "long") {
+            return "Convert.ToStringL(" + fieldExpr + ")";
+        }
+        if (typeName == "double") {
+            return "Convert.ToStringD(" + fieldExpr + ")";
+        }
+        if (typeName == "float") {
+            return "Convert.ToStringF(" + fieldExpr + ")";
+        }
+        if (typeName == "bool") {
+            return "Convert.ToStringB(" + fieldExpr + ")";
+        }
+        return "Convert.ToString(" + fieldExpr + ")";
+    }
+
+    static fn ToStringMember(typeName: string) -> string {
+        var expr = "\"" + typeName + "(\"";
+        var first = true;
+        var count = Compile.TargetFieldCount();
+        for (var i: int = 0; i < count; i += 1) {
+            if (DeriveSupport.IsSkipped(i)) { continue; }
+            if (!first) {
+                expr = expr + " + \", \"";
+            }
+            first = false;
+            expr = expr + " + " + DeriveSupport.FieldValueExpr(i);
+        }
+        expr = expr + " + \")\"";
+        return "fn to_string() -> string { return " + expr + "; }";
+    }
+
+    static fn EqualityMember(typeName: string) -> string {
+        var typeUse = DeriveSupport.TypeUse();
+        var expr = "true";
+        var count = Compile.TargetFieldCount();
+        for (var i: int = 0; i < count; i += 1) {
+            if (DeriveSupport.IsSkipped(i)) { continue; }
+            var fieldName = Compile.TargetFieldName(i);
+            var comparison = "this." + fieldName + " == other." + fieldName;
+            if (expr == "true") {
+                expr = comparison;
+            } else {
+                expr = expr + " && " + comparison;
+            }
+        }
+        return "fn equals(other: " + typeUse + ") -> bool { return " + expr + "; }";
+    }
+
+    static fn DuplicateMember(typeName: string) -> string {
+        var typeUse = DeriveSupport.TypeUse();
+        var body = "var copy: " + typeUse + " = new " + typeUse + "(); ";
+        var count = Compile.TargetFieldCount();
+        for (var i: int = 0; i < count; i += 1) {
+            if (DeriveSupport.IsSkipped(i)) { continue; }
+            var fieldName = Compile.TargetFieldName(i);
+            body = body + "copy." + fieldName + " = this." + fieldName + "; ";
+        }
+        body = body + "return copy;";
+        return "fn duplicate() -> " + typeUse + " { " + body + " }";
+    }
+
+    static fn BinaryMathMember(typeName: string, methodName: string, op: string) -> string {
+        var typeUse = DeriveSupport.TypeUse();
+        var body = "";
+        var count = Compile.TargetFieldCount();
+        for (var i: int = 0; i < count; i += 1) {
+            if (DeriveSupport.IsSkipped(i)) { continue; }
+            var fieldName = Compile.TargetFieldName(i);
+            body = body + "a." + fieldName + " " + op + "= b." + fieldName + "; ";
+        }
+        return "static fn " + methodName + "(a: " + typeUse + ", b: " + typeUse + ") -> " + typeUse
+            + " { " + body + "return a; }";
+    }
+
+    static fn NegMember(typeName: string) -> string {
+        var typeUse = DeriveSupport.TypeUse();
+        var body = "";
+        var count = Compile.TargetFieldCount();
+        for (var i: int = 0; i < count; i += 1) {
+            if (DeriveSupport.IsSkipped(i)) { continue; }
+            var fieldName = Compile.TargetFieldName(i);
+            body = body + "a." + fieldName + " = -a." + fieldName + "; ";
+        }
+        return "static fn Neg(a: " + typeUse + ") -> " + typeUse + " { " + body + "return a; }";
+    }
+
+    static fn ApplyNamed(name: string) -> void {
+        if (name == "ToString") {
+            Compile.EmitMember(DeriveSupport.ToStringMember(Compile.TargetName()));
+        } else if (name == "Equatable") {
+            Compile.EmitMember(DeriveSupport.EqualityMember(Compile.TargetName()));
+        } else if (name == "Duplicate") {
+            Compile.EmitMember(DeriveSupport.DuplicateMember(Compile.TargetName()));
+        } else if (name == "MathOps") {
+            var typeName = Compile.TargetName();
+            Compile.EmitMember(DeriveSupport.BinaryMathMember(typeName, "Add", "+"));
+            Compile.EmitMember(DeriveSupport.BinaryMathMember(typeName, "Sub", "-"));
+            Compile.EmitMember(DeriveSupport.BinaryMathMember(typeName, "Mul", "*"));
+            Compile.EmitMember(DeriveSupport.BinaryMathMember(typeName, "Div", "/"));
+            Compile.EmitMember(DeriveSupport.NegMember(typeName));
+        } else {
+            Compile.Error("Unknown derive '" + name + "'; expected ToString, Equatable, Duplicate, or MathOps");
+        }
+    }
+}
+
+/// Composable derive selector:
+///   <Derive(ToString, Equatable, Duplicate)>
+Contract Derive : Attribute {
+    <CompileTime>
+    static fn OnApply() -> void {
+        if (Compile.TargetKind() != "contract") {
+            Compile.Error("Derive can only be applied to a contract");
+            return;
+        }
+        var count = Compile.ArgCount();
+        for (var i: int = 0; i < count; i += 1) {
+            DeriveSupport.ApplyNamed(Compile.ArgString(i));
+        }
+    }
+}
+
+/// Convenience single-derive attributes.
+Contract ToString : Attribute {
+    <CompileTime>
+    static fn OnApply() -> void {
+        if (Compile.TargetKind() != "contract") {
+            Compile.Error("ToString can only be applied to a contract");
+            return;
+        }
+        DeriveSupport.ApplyNamed("ToString");
+    }
+}
+
+Contract Equatable : Attribute {
+    <CompileTime>
+    static fn OnApply() -> void {
+        if (Compile.TargetKind() != "contract") {
+            Compile.Error("Equatable can only be applied to a contract");
+            return;
+        }
+        DeriveSupport.ApplyNamed("Equatable");
+    }
+}
+
+Contract Duplicate : Attribute {
+    <CompileTime>
+    static fn OnApply() -> void {
+        if (Compile.TargetKind() != "contract") {
+            Compile.Error("Duplicate can only be applied to a contract");
+            return;
+        }
+        DeriveSupport.ApplyNamed("Duplicate");
+    }
+}
+
+Contract MathOps : Attribute {
+    <CompileTime>
+    static fn OnApply() -> void {
+        if (Compile.TargetKind() != "contract") {
+            Compile.Error("MathOps can only be applied to a contract");
+            return;
+        }
+        DeriveSupport.ApplyNamed("MathOps");
+    }
+}

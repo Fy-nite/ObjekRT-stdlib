@@ -8,7 +8,9 @@
     "src/Math/Vectorization/VectorMath.ctproj",
     "src/ObjektRT.Core/contract.ctproj",
     "src/Memory/Memory.ctproj",
-    "src/Security/Security.ctproj"
+    "src/Security/Security.ctproj",
+    "src/Derive/Derive.ctproj",
+    "src/Testing/Testing.ctproj"
   ],
   "Namespace": "ObjektRT.std",
   "Output": "bin",

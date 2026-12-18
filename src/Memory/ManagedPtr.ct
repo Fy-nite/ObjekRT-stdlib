@@ -82,4 +82,30 @@ Contract ManagedPtr<T> {
     fn Free() {
         host.Free(this.handle);
     }
+
+    /// Enumerates the block's elements in index order, so both
+    /// `for (x in ptr)` and `for (x : ptr)` work via the pattern.
+    fn GetEnumerator() -> ManagedPtrEnumerator<T> {
+        return new ManagedPtrEnumerator<T>(this);
+    }
+}
+
+/// Enumerator for ManagedPtr<T>: walks the block by index.
+Contract ManagedPtrEnumerator<T> {
+    private ptr: ManagedPtr<T>;
+    private idx: int;
+
+    constructor(ptr: ManagedPtr<T>) {
+        this.ptr = ptr;
+        this.idx = 0 - 1;
+    }
+
+    fn MoveNext() -> bool {
+        this.idx = this.idx + 1;
+        return this.idx < this.ptr.Count();
+    }
+
+    fn Current() -> T {
+        return this.ptr.Read(this.idx);
+    }
 }

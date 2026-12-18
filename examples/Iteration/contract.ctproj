@@ -1,0 +1,24 @@
+{
+  "Name": "IterationRuntimeCheck",
+  "Type": "exe",
+  "Main": "Main.ct",
+  "Sources": [
+    "Main.ct",
+    "../../src/Generics/List.ct",
+    "../../src/Generics/ListEnumerator.ct",
+    "../../src/Generics/Stack.ct",
+    "../../src/Generics/Stream.ct",
+    "../../src/Generics/Enumerable.ct",
+    "../../src/Memory/ManagedPtr.ct",
+    "../../src/math/Vectorization/Vector2.ct",
+    "../../src/math/Vectorization/Vector3.ct"
+  ],
+  "Namespace": "IterationCheck",
+  "Output": "bin",
+  "Version": "0.0.1",
+  "Author": "charlie-san",
+  "Description": "Compiles the real ObjektRT.std.Generics/Memory/Vector sources together with a Main to verify enumerator-pattern iteration (for-in and foreach) at runtime.",
+  "License": "MIT",
+  "Tags": ["test"],
+  "Dependencies": null
+}

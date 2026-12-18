@@ -525,8 +525,6 @@ body {
   </div>
   <input type="text" id="search" placeholder="Search declarations..." autocomplete="off">
   <ul id="nav-list">
-    <li class="nav-section">Builtin.Streams</li>
-      <li><a href="#-Stream" data-kind="contract"><span class="kind-dot"></span>Stream</a></li>
     <li class="nav-section">examples</li>
       <li><a href="#-Program" data-kind="contract"><span class="kind-dot"></span>Program</a></li>
     <li class="nav-section">examples._DateTimeRuntimeCheck</li>
@@ -538,6 +536,8 @@ body {
       <li><a href="#-IlPtrLen" data-kind="function"><span class="kind-dot"></span>IlPtrLen</a></li>
       <li><a href="#-Program" data-kind="contract"><span class="kind-dot"></span>Program</a></li>
       <li><a href="#-Program" data-kind="contract"><span class="kind-dot"></span>Program</a></li>
+    <li class="nav-section">examples.Iteration</li>
+      <li><a href="#-Program" data-kind="contract"><span class="kind-dot"></span>Program</a></li>
     <li class="nav-section">examples.Pointers</li>
       <li><a href="#-AddressForInterop" data-kind="function"><span class="kind-dot"></span>AddressForInterop</a></li>
       <li><a href="#-BasicBuffer" data-kind="function"><span class="kind-dot"></span>BasicBuffer</a></li>
@@ -546,6 +546,8 @@ body {
       <li><a href="#-IlPtrLen" data-kind="function"><span class="kind-dot"></span>IlPtrLen</a></li>
       <li><a href="#-IlRawDeref" data-kind="function"><span class="kind-dot"></span>IlRawDeref</a></li>
       <li><a href="#-LifetimeAndMetadata" data-kind="function"><span class="kind-dot"></span>LifetimeAndMetadata</a></li>
+      <li><a href="#-Program" data-kind="contract"><span class="kind-dot"></span>Program</a></li>
+    <li class="nav-section">examples.Security</li>
       <li><a href="#-Program" data-kind="contract"><span class="kind-dot"></span>Program</a></li>
     <li class="nav-section">ObjektRT.Builtin.Attributes</li>
       <li><a href="#-Attribute" data-kind="contract"><span class="kind-dot"></span>Attribute</a></li>
@@ -601,18 +603,51 @@ body {
       <li><a href="#-TryStatement" data-kind="contract"><span class="kind-dot"></span>TryStatement</a></li>
       <li><a href="#-TypeRef" data-kind="contract"><span class="kind-dot"></span>TypeRef</a></li>
       <li><a href="#-WhileStatement" data-kind="contract"><span class="kind-dot"></span>WhileStatement</a></li>
+    <li class="nav-section">ObjektRT.Derive</li>
+      <li><a href="#-Derive" data-kind="contract"><span class="kind-dot"></span>Derive</a></li>
+      <li><a href="#-DeriveSupport" data-kind="contract"><span class="kind-dot"></span>DeriveSupport</a></li>
+      <li><a href="#-Duplicate" data-kind="contract"><span class="kind-dot"></span>Duplicate</a></li>
+      <li><a href="#-Equatable" data-kind="contract"><span class="kind-dot"></span>Equatable</a></li>
+      <li><a href="#-HasDuplicate" data-kind="contract"><span class="kind-dot"></span>HasDuplicate</a></li>
+      <li><a href="#-HasEquality" data-kind="contract"><span class="kind-dot"></span>HasEquality</a></li>
+      <li><a href="#-HasToString" data-kind="contract"><span class="kind-dot"></span>HasToString</a></li>
+      <li><a href="#-MathOps" data-kind="contract"><span class="kind-dot"></span>MathOps</a></li>
+      <li><a href="#-Skip" data-kind="contract"><span class="kind-dot"></span>Skip</a></li>
+      <li><a href="#-ToString" data-kind="contract"><span class="kind-dot"></span>ToString</a></li>
     <li class="nav-section">ObjektRT.std</li>
-      <li><a href="#-Program" data-kind="contract"><span class="kind-dot"></span>Program</a></li>
+      <li><a href="#-B64Text" data-kind="contract"><span class="kind-dot"></span>B64Text</a></li>
+      <li><a href="#-Hash" data-kind="contract"><span class="kind-dot"></span>Hash</a></li>
+      <li><a href="#-HexText" data-kind="contract"><span class="kind-dot"></span>HexText</a></li>
+      <li><a href="#-Hmac" data-kind="contract"><span class="kind-dot"></span>Hmac</a></li>
+      <li><a href="#-HmacSha256" data-kind="contract"><span class="kind-dot"></span>HmacSha256</a></li>
+      <li><a href="#-HmacSha512" data-kind="contract"><span class="kind-dot"></span>HmacSha512</a></li>
+      <li><a href="#-Random" data-kind="contract"><span class="kind-dot"></span>Random</a></li>
+      <li><a href="#-Rng" data-kind="contract"><span class="kind-dot"></span>Rng</a></li>
+      <li><a href="#-Sha256" data-kind="contract"><span class="kind-dot"></span>Sha256</a></li>
+      <li><a href="#-Sha512" data-kind="contract"><span class="kind-dot"></span>Sha512</a></li>
+      <li><a href="#-TimingSafe" data-kind="contract"><span class="kind-dot"></span>TimingSafe</a></li>
       <li><a href="#-Vector2" data-kind="contract"><span class="kind-dot"></span>Vector2</a></li>
+      <li><a href="#-Vector3" data-kind="contract"><span class="kind-dot"></span>Vector3</a></li>
     <li class="nav-section">ObjektRT.Std</li>
       <li><a href="#-Logger" data-kind="contract"><span class="kind-dot"></span>Logger</a></li>
       <li><a href="#-Math" data-kind="contract"><span class="kind-dot"></span>Math</a></li>
     <li class="nav-section">ObjektRT.std.Generics</li>
       <li><a href="#-HashMap" data-kind="contract"><span class="kind-dot"></span>HashMap</a></li>
+      <li><a href="#-IEnumerable" data-kind="contract"><span class="kind-dot"></span>IEnumerable</a></li>
+      <li><a href="#-IEnumerator" data-kind="contract"><span class="kind-dot"></span>IEnumerator</a></li>
       <li><a href="#-List" data-kind="contract"><span class="kind-dot"></span>List</a></li>
+      <li><a href="#-ListEnumerator" data-kind="contract"><span class="kind-dot"></span>ListEnumerator</a></li>
       <li><a href="#-option" data-kind="type"><span class="kind-dot"></span>option</a></li>
+      <li><a href="#-Stack" data-kind="contract"><span class="kind-dot"></span>Stack</a></li>
+      <li><a href="#-StackEnumerator" data-kind="contract"><span class="kind-dot"></span>StackEnumerator</a></li>
+      <li><a href="#-Stream" data-kind="contract"><span class="kind-dot"></span>Stream</a></li>
+      <li><a href="#-StreamEnumerator" data-kind="contract"><span class="kind-dot"></span>StreamEnumerator</a></li>
     <li class="nav-section">ObjektRT.std.Memory</li>
       <li><a href="#-ManagedPtr" data-kind="contract"><span class="kind-dot"></span>ManagedPtr</a></li>
+      <li><a href="#-ManagedPtrEnumerator" data-kind="contract"><span class="kind-dot"></span>ManagedPtrEnumerator</a></li>
+    <li class="nav-section">ObjektRT.Testing</li>
+      <li><a href="#-Assert" data-kind="contract"><span class="kind-dot"></span>Assert</a></li>
+      <li><a href="#-TestSuite" data-kind="contract"><span class="kind-dot"></span>TestSuite</a></li>
     <li class="nav-section">std.Generics</li>
       <li><a href="#-Result" data-kind="type"><span class="kind-dot"></span>Result</a></li>
   </ul>
@@ -622,36 +657,6 @@ body {
     <h1>ContractStdlib</h1>
     <p class="description">the offficial ObjektRT standard library</p>
   </header>
-  <section class="ns-section">
-    <h2 class="namespace">Builtin.Streams</h2>
-  <article class="decl" id="-Stream" data-kind="contract">
-    <div class="decl-header">
-      <span class="kind-badge contract">contract</span>
-      <h3 class="decl-name">Stream</h3>
-      <span class="modifiers">
-<span class="mod">public</span>      </span>
-      <span class="type-params">&lt;T&gt;</span>
-    </div>
-    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Stream</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
-    <p class="summary">Generic Stream class</p>
-    <div class="members">
-      <h4>Members <span class="member-count">(1)</span></h4>
-  <article class="decl" id="-Data" data-kind="field">
-    <div class="decl-header">
-      <span class="kind-badge field">field</span>
-      <h3 class="decl-name">Data</h3>
-      <span class="modifiers">
-<span class="mod">public</span>      </span>
-    </div>
-    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">var</span> <span class="sig-name">Data</span>: <span class="sig-type">List&lt;T&gt;</span></code></pre>
-    <div class="returns">
-      <h4>Type</h4>
-      <p><code class="ret-type">List&lt;T&gt;</code> </p>
-    </div>
-  </article>
-    </div>
-  </article>
-  </section>
   <section class="ns-section">
     <h2 class="namespace">examples</h2>
   <article class="decl" id="-Program" data-kind="contract">
@@ -794,6 +799,31 @@ body {
   </article>
   </section>
   <section class="ns-section">
+    <h2 class="namespace">examples.Iteration</h2>
+  <article class="decl" id="-Program" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Program</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Program</span></code></pre>
+    <p class="summary">Runtime check for enumerator-pattern iteration over the Contract-written</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-Main" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Main</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Main</span>()</code></pre>
+  </article>
+    </div>
+  </article>
+  </section>
+  <section class="ns-section">
     <h2 class="namespace">examples.Pointers</h2>
   <article class="decl" id="-AddressForInterop" data-kind="function">
     <div class="decl-header">
@@ -876,6 +906,31 @@ body {
     </div>
     <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Program</span></code></pre>
     <p class="summary">======================================================================</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-Main" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Main</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Main</span>()</code></pre>
+  </article>
+    </div>
+  </article>
+  </section>
+  <section class="ns-section">
+    <h2 class="namespace">examples.Security</h2>
+  <article class="decl" id="-Program" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Program</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Program</span></code></pre>
+    <p class="summary">Known-answer runtime check for the ObjektRT.std.Security library.</p>
     <div class="members">
       <h4>Members <span class="member-count">(1)</span></h4>
   <article class="decl" id="-Main" data-kind="function">
@@ -7254,26 +7309,1462 @@ body {
   </article>
   </section>
   <section class="ns-section">
-    <h2 class="namespace">ObjektRT.std</h2>
-  <article class="decl" id="-Program" data-kind="contract">
+    <h2 class="namespace">ObjektRT.Derive</h2>
+  <article class="decl" id="-Derive" data-kind="contract">
     <div class="decl-header">
       <span class="kind-badge contract">contract</span>
-      <h3 class="decl-name">Program</h3>
+      <h3 class="decl-name">Derive</h3>
       <span class="modifiers">
 <span class="mod">public</span>      </span>
+      <span class="extends">: Attribute</span>
     </div>
-    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Program</span></code></pre>
-    <p class="summary">Demo class to test Stdlib stuff. don&#39;t worry people of the documentation readers.</p>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Derive</span></code></pre>
+    <p class="summary">Composable derive selector:</p>
     <div class="members">
       <h4>Members <span class="member-count">(1)</span></h4>
-  <article class="decl" id="-Main" data-kind="function">
+  <article class="decl" id="-OnApply" data-kind="function">
     <div class="decl-header">
       <span class="kind-badge function">function</span>
-      <h3 class="decl-name">Main</h3>
+      <h3 class="decl-name">OnApply</h3>
       <span class="modifiers">
 <span class="mod">static</span>      </span>
     </div>
-    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Main</span>()</code></pre>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">OnApply</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">void</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@CompileTime</span>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">void</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-DeriveSupport" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">DeriveSupport</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">DeriveSupport</span></code></pre>
+    <p class="summary">Shared in-Contract derive generators. Everything here is ordinary Contract</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(9)</span></h4>
+  <article class="decl" id="-ApplyNamed" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">ApplyNamed</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">ApplyNamed</span>(<span class="sig-pname">name</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">void</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>name</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">void</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-BinaryMathMember" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">BinaryMathMember</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">BinaryMathMember</span>(<span class="sig-pname">typeName</span>: <span class="sig-type">string</span>, <span class="sig-pname">methodName</span>: <span class="sig-type">string</span>, <span class="sig-pname">op</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>typeName</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>methodName</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>op</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-DuplicateMember" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">DuplicateMember</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">DuplicateMember</span>(<span class="sig-pname">typeName</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>typeName</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-EqualityMember" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">EqualityMember</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">EqualityMember</span>(<span class="sig-pname">typeName</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>typeName</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-FieldValueExpr" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">FieldValueExpr</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">FieldValueExpr</span>(<span class="sig-pname">index</span>: <span class="sig-type">int</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>index</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-IsSkipped" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">IsSkipped</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">IsSkipped</span>(<span class="sig-pname">index</span>: <span class="sig-type">int</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>index</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-NegMember" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">NegMember</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">NegMember</span>(<span class="sig-pname">typeName</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>typeName</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-ToStringMember" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">ToStringMember</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">ToStringMember</span>(<span class="sig-pname">typeName</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>typeName</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-TypeUse" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">TypeUse</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">TypeUse</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Duplicate" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Duplicate</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="extends">: Attribute</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Duplicate</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-OnApply" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">OnApply</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">OnApply</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">void</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@CompileTime</span>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">void</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Equatable" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Equatable</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="extends">: Attribute</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Equatable</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-OnApply" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">OnApply</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">OnApply</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">void</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@CompileTime</span>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">void</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-HasDuplicate" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">HasDuplicate</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">HasDuplicate</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-duplicate" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">duplicate</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">duplicate</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">object</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">object</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-HasEquality" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">HasEquality</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">HasEquality</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-equals" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">equals</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">equals</span>(<span class="sig-pname">other</span>: <span class="sig-type">object</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>other</code></td>
+            <td class="param-type"><code>object</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-HasToString" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">HasToString</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">HasToString</span></code></pre>
+    <p class="summary">Trait-style interface contracts implemented by the corresponding derives.</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-to_string" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">to_string</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">to_string</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-MathOps" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">MathOps</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="extends">: Attribute</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">MathOps</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-OnApply" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">OnApply</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">OnApply</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">void</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@CompileTime</span>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">void</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Skip" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Skip</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="extends">: Attribute</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Skip</span></code></pre>
+    <p class="summary">Marks a field to be ignored by derive generators.</p>
+  </article>
+  <article class="decl" id="-ToString" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">ToString</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="extends">: Attribute</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">ToString</span></code></pre>
+    <p class="summary">Convenience single-derive attributes.</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-OnApply" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">OnApply</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">OnApply</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">void</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@CompileTime</span>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">void</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  </section>
+  <section class="ns-section">
+    <h2 class="namespace">ObjektRT.std</h2>
+  <article class="decl" id="-B64Text" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">B64Text</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">B64Text</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@ClrImport(&quot;System.Convert&quot;)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-ToBase64String" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">ToBase64String</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">ToBase64String</span>(<span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Hash" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Hash</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Hash</span></code></pre>
+    <p class="summary">SHA-256 / SHA-512 hashing, pure `CLRImport` facades over</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(8)</span></h4>
+  <article class="decl" id="-SHA256" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA256</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA256</span>(<span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">SHA-256 of raw bytes.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA256Bytes" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA256Bytes</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA256Bytes</span>(<span class="sig-pname">s</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">SHA-256 of a UTF-8 string, as raw bytes.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>s</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA256Hex" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA256Hex</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA256Hex</span>(<span class="sig-pname">s</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <p class="summary">SHA-256 of a UTF-8 string, as lowercase hex.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>s</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA512" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA512</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA512</span>(<span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">SHA-512 of raw bytes.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA512Bytes" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA512Bytes</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA512Bytes</span>(<span class="sig-pname">s</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">SHA-512 of a UTF-8 string, as raw bytes.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>s</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA512Hex" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA512Hex</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA512Hex</span>(<span class="sig-pname">s</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <p class="summary">SHA-512 of a UTF-8 string, as lowercase hex.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>s</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-VerifySHA256" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">VerifySHA256</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">VerifySHA256</span>(<span class="sig-pname">s</span>: <span class="sig-type">string</span>, <span class="sig-pname">hex</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <p class="summary">True when the SHA-256 digest of `s` equals the supplied lowercase hex.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>s</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>hex</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-VerifySHA512" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">VerifySHA512</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">VerifySHA512</span>(<span class="sig-pname">s</span>: <span class="sig-type">string</span>, <span class="sig-pname">hex</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <p class="summary">True when the SHA-512 digest of `s` equals the supplied lowercase hex.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>s</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>hex</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-HexText" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">HexText</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">HexText</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@ClrImport(&quot;System.Convert&quot;)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(2)</span></h4>
+  <article class="decl" id="-FromHexString" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">FromHexString</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">FromHexString</span>(<span class="sig-pname">s</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>s</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-ToHexString" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">ToHexString</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">ToHexString</span>(<span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Hmac" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Hmac</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Hmac</span></code></pre>
+    <p class="summary">HMAC-SHA256 / HMAC-SHA512 message authentication, pure `CLRImport`</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(6)</span></h4>
+  <article class="decl" id="-SHA256" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA256</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA256</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">HMAC-SHA256 of `data` under `key`, as raw bytes.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA256Hex" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA256Hex</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA256Hex</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <p class="summary">HMAC-SHA256 of `data` under `key`, as lowercase hex.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA512" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA512</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA512</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">HMAC-SHA512 of `data` under `key`, as raw bytes.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-SHA512Hex" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">SHA512Hex</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">SHA512Hex</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <p class="summary">HMAC-SHA512 of `data` under `key`, as lowercase hex.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-VerifySHA256" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">VerifySHA256</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">VerifySHA256</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">hex</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <p class="summary">True when the HMAC-SHA256 of `data` under `key` equals the supplied</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>hex</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-VerifySHA512" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">VerifySHA512</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">VerifySHA512</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">hex</span>: <span class="sig-type">string</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <p class="summary">True when the HMAC-SHA512 of `data` under `key` equals the supplied</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>hex</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-HmacSha256" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">HmacSha256</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">HmacSha256</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@ClrImport(&quot;System.Security.Cryptography.HMACSHA256&quot;)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-HashData" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">HashData</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">HashData</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-HmacSha512" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">HmacSha512</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">HmacSha512</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@ClrImport(&quot;System.Security.Cryptography.HMACSHA512&quot;)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-HashData" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">HashData</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">HashData</span>(<span class="sig-pname">key</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>key</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Random" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Random</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Random</span></code></pre>
+    <p class="summary">Cryptographically secure random helpers, pure `CLRImport` facades over</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(5)</span></h4>
+  <article class="decl" id="-Bytes" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Bytes</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Bytes</span>(<span class="sig-pname">count</span>: <span class="sig-type">int</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">Cryptographically secure random bytes.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>count</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Nonce" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Nonce</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Nonce</span>(<span class="sig-pname">byteCount</span>: <span class="sig-type">int</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">A random nonce of the given byte length (bytes produced by the CSPRNG).</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>byteCount</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Salt" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Salt</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Salt</span>(<span class="sig-pname">byteCount</span>: <span class="sig-type">int</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <p class="summary">A random salt of the given byte length (bytes produced by the CSPRNG).</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>byteCount</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-ToBase64Url" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">ToBase64Url</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">ToBase64Url</span>(<span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <p class="summary">Encodes raw bytes as URL-safe base64 without padding.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Token" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Token</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Token</span>(<span class="sig-pname">byteCount</span>: <span class="sig-type">int</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">string</span></code></pre>
+    <p class="summary">A URL-safe base64 (RFC 4648 section 5) token from `byteCount` random</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>byteCount</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">string</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Rng" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Rng</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Rng</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@ClrImport(&quot;System.Security.Cryptography.RandomNumberGenerator&quot;)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-GetBytes" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">GetBytes</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">GetBytes</span>(<span class="sig-pname">count</span>: <span class="sig-type">int</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>count</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Sha256" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Sha256</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Sha256</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@ClrImport(&quot;System.Security.Cryptography.SHA256&quot;)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-HashData" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">HashData</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">HashData</span>(<span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Sha512" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Sha512</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Sha512</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@ClrImport(&quot;System.Security.Cryptography.SHA512&quot;)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-HashData" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">HashData</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">HashData</span>(<span class="sig-pname">data</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">byte[]</span></code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">byte[]</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-TimingSafe" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">TimingSafe</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">TimingSafe</span></code></pre>
+    <p class="summary">Constant-time comparison for secret material. Never short-circuits on a</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-Equals" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Equals</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Equals</span>(<span class="sig-pname">a</span>: <span class="sig-type">byte[]</span>, <span class="sig-pname">b</span>: <span class="sig-type">byte[]</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <p class="summary">True when `a` and `b` match in constant time.</p>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>a</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>b</code></td>
+            <td class="param-type"><code>byte[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
   </article>
     </div>
   </article>
@@ -7285,39 +8776,11 @@ body {
 <span class="mod">public</span>      </span>
     </div>
     <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Vector2</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@Derive(ToString, Equatable, MathOps)</span>
+    </div>
     <div class="members">
-      <h4>Members <span class="member-count">(7)</span></h4>
-  <article class="decl" id="-Add" data-kind="function">
-    <div class="decl-header">
-      <span class="kind-badge function">function</span>
-      <h3 class="decl-name">Add</h3>
-      <span class="modifiers">
-<span class="mod">static</span>      </span>
-    </div>
-    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Add</span>(<span class="sig-pname">a</span>: <span class="sig-type">Vector2</span>, <span class="sig-pname">b</span>: <span class="sig-type">Vector2</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">Vector2</span></code></pre>
-    <div class="params">
-      <h4>Parameters</h4>
-      <table class="param-table">
-        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr>
-            <td class="param-name"><code>a</code></td>
-            <td class="param-type"><code>Vector2</code></td>
-            <td class="param-desc"></td>
-          </tr>
-          <tr>
-            <td class="param-name"><code>b</code></td>
-            <td class="param-type"><code>Vector2</code></td>
-            <td class="param-desc"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="returns">
-      <h4>Returns</h4>
-      <p><code class="ret-type">Vector2</code> </p>
-    </div>
-  </article>
+      <h4>Members <span class="member-count">(3)</span></h4>
   <article class="decl" id="-constructor" data-kind="constructor">
     <div class="decl-header">
       <span class="kind-badge constructor">constructor</span>
@@ -7343,97 +8806,75 @@ body {
       </table>
     </div>
   </article>
-  <article class="decl" id="-Div" data-kind="function">
+  <article class="decl" id="-x" data-kind="field">
     <div class="decl-header">
-      <span class="kind-badge function">function</span>
-      <h3 class="decl-name">Div</h3>
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">x</h3>
       <span class="modifiers">
-<span class="mod">static</span>      </span>
+<span class="mod">public</span>      </span>
     </div>
-    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Div</span>(<span class="sig-pname">a</span>: <span class="sig-type">Vector2</span>, <span class="sig-pname">b</span>: <span class="sig-type">Vector2</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">Vector2</span></code></pre>
-    <div class="params">
-      <h4>Parameters</h4>
-      <table class="param-table">
-        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr>
-            <td class="param-name"><code>a</code></td>
-            <td class="param-type"><code>Vector2</code></td>
-            <td class="param-desc"></td>
-          </tr>
-          <tr>
-            <td class="param-name"><code>b</code></td>
-            <td class="param-type"><code>Vector2</code></td>
-            <td class="param-desc"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">var</span> <span class="sig-name">x</span>: <span class="sig-type">int</span></code></pre>
     <div class="returns">
-      <h4>Returns</h4>
-      <p><code class="ret-type">Vector2</code> </p>
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
     </div>
   </article>
-  <article class="decl" id="-Mul" data-kind="function">
+  <article class="decl" id="-y" data-kind="field">
     <div class="decl-header">
-      <span class="kind-badge function">function</span>
-      <h3 class="decl-name">Mul</h3>
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">y</h3>
       <span class="modifiers">
-<span class="mod">static</span>      </span>
+<span class="mod">public</span>      </span>
     </div>
-    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Mul</span>(<span class="sig-pname">a</span>: <span class="sig-type">Vector2</span>, <span class="sig-pname">b</span>: <span class="sig-type">Vector2</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">Vector2</span></code></pre>
-    <div class="params">
-      <h4>Parameters</h4>
-      <table class="param-table">
-        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr>
-            <td class="param-name"><code>a</code></td>
-            <td class="param-type"><code>Vector2</code></td>
-            <td class="param-desc"></td>
-          </tr>
-          <tr>
-            <td class="param-name"><code>b</code></td>
-            <td class="param-type"><code>Vector2</code></td>
-            <td class="param-desc"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">var</span> <span class="sig-name">y</span>: <span class="sig-type">int</span></code></pre>
     <div class="returns">
-      <h4>Returns</h4>
-      <p><code class="ret-type">Vector2</code> </p>
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
     </div>
   </article>
-  <article class="decl" id="-Sub" data-kind="function">
-    <div class="decl-header">
-      <span class="kind-badge function">function</span>
-      <h3 class="decl-name">Sub</h3>
-      <span class="modifiers">
-<span class="mod">static</span>      </span>
     </div>
-    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Sub</span>(<span class="sig-pname">a</span>: <span class="sig-type">Vector2</span>, <span class="sig-pname">b</span>: <span class="sig-type">Vector2</span>) <span class="sig-arrow">-&gt;</span> <span class="sig-type">Vector2</span></code></pre>
+  </article>
+  <article class="decl" id="-Vector3" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Vector3</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Vector3</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@Derive(ToString, Equatable, MathOps)</span>
+    </div>
+    <div class="members">
+      <h4>Members <span class="member-count">(4)</span></h4>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>(<span class="sig-pname">_X</span>: <span class="sig-type">int</span>, <span class="sig-pname">_Y</span>: <span class="sig-type">int</span>, <span class="sig-pname">_Z</span>: <span class="sig-type">int</span>)</code></pre>
     <div class="params">
       <h4>Parameters</h4>
       <table class="param-table">
         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
         <tbody>
           <tr>
-            <td class="param-name"><code>a</code></td>
-            <td class="param-type"><code>Vector2</code></td>
+            <td class="param-name"><code>_X</code></td>
+            <td class="param-type"><code>int</code></td>
             <td class="param-desc"></td>
           </tr>
           <tr>
-            <td class="param-name"><code>b</code></td>
-            <td class="param-type"><code>Vector2</code></td>
+            <td class="param-name"><code>_Y</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>_Z</code></td>
+            <td class="param-type"><code>int</code></td>
             <td class="param-desc"></td>
           </tr>
         </tbody>
       </table>
-    </div>
-    <div class="returns">
-      <h4>Returns</h4>
-      <p><code class="ret-type">Vector2</code> </p>
     </div>
   </article>
   <article class="decl" id="-x" data-kind="field">
@@ -7457,6 +8898,19 @@ body {
 <span class="mod">public</span>      </span>
     </div>
     <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">var</span> <span class="sig-name">y</span>: <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-z" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">z</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">var</span> <span class="sig-name">z</span>: <span class="sig-type">int</span></code></pre>
     <div class="returns">
       <h4>Type</h4>
       <p><code class="ret-type">int</code> </p>
@@ -7668,6 +9122,66 @@ body {
     </div>
     <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">HashMap</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
   </article>
+  <article class="decl" id="-IEnumerable" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">IEnumerable</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">IEnumerable</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-GetEnumerator" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">GetEnumerator</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">GetEnumerator</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">IEnumerator&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">IEnumerator&lt;T&gt;</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-IEnumerator" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">IEnumerator</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">IEnumerator</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <p class="summary">Enumerator protocol interfaces — the .NET IEnumerable&lt;T&gt;/IEnumerator&lt;T&gt;</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(2)</span></h4>
+  <article class="decl" id="-Current" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Current</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Current</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-MoveNext" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">MoveNext</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">MoveNext</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
   <article class="decl" id="-List" data-kind="contract">
     <div class="decl-header">
       <span class="kind-badge contract">contract</span>
@@ -7678,7 +9192,7 @@ body {
     </div>
     <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">List</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
     <div class="members">
-      <h4>Members <span class="member-count">(14)</span></h4>
+      <h4>Members <span class="member-count">(16)</span></h4>
   <article class="decl" id="-__idx_get_0" data-kind="function">
     <div class="decl-header">
       <span class="kind-badge function">function</span>
@@ -7757,14 +9271,14 @@ body {
       <span class="kind-badge function">function</span>
       <h3 class="decl-name">AddRange</h3>
     </div>
-    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">AddRange</span>(<span class="sig-pname">items</span>: <span class="sig-type">T[]</span>)</code></pre>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">AddRange</span>(<span class="sig-pname">values</span>: <span class="sig-type">T[]</span>)</code></pre>
     <div class="params">
       <h4>Parameters</h4>
       <table class="param-table">
         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
         <tbody>
           <tr>
-            <td class="param-name"><code>items</code></td>
+            <td class="param-name"><code>values</code></td>
             <td class="param-type"><code>T[]</code></td>
             <td class="param-desc"></td>
           </tr>
@@ -7801,20 +9315,31 @@ body {
       <p><code class="ret-type">int</code> </p>
     </div>
   </article>
-  <article class="decl" id="-Do" data-kind="function">
+  <article class="decl" id="-First" data-kind="function">
     <div class="decl-header">
       <span class="kind-badge function">function</span>
-      <h3 class="decl-name">Do</h3>
+      <h3 class="decl-name">First</h3>
     </div>
-    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Do</span>(<span class="sig-pname">func</span>: <span class="sig-type">(T) -&gt; T</span>)</code></pre>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">First</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-ForEach" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">ForEach</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">ForEach</span>(<span class="sig-pname">action</span>: <span class="sig-type">(T) -&gt; void</span>)</code></pre>
     <div class="params">
       <h4>Parameters</h4>
       <table class="param-table">
         <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
         <tbody>
           <tr>
-            <td class="param-name"><code>func</code></td>
-            <td class="param-type"><code>(T) -&gt; T</code></td>
+            <td class="param-name"><code>action</code></td>
+            <td class="param-type"><code>(T) -&gt; void</code></td>
             <td class="param-desc"></td>
           </tr>
         </tbody>
@@ -7843,6 +9368,17 @@ body {
     <div class="returns">
       <h4>Returns</h4>
       <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-GetEnumerator" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">GetEnumerator</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">GetEnumerator</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">ListEnumerator&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">ListEnumerator&lt;T&gt;</code> </p>
     </div>
   </article>
   <article class="decl" id="-items" data-kind="field">
@@ -7921,6 +9457,84 @@ body {
   </article>
     </div>
   </article>
+  <article class="decl" id="-ListEnumerator" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">ListEnumerator</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">ListEnumerator</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <p class="summary">Enumerator for List&lt;T&gt;, created by List&lt;T&gt;.GetEnumerator().</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(5)</span></h4>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>(<span class="sig-pname">list</span>: <span class="sig-type">List&lt;T&gt;</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>list</code></td>
+            <td class="param-type"><code>List&lt;T&gt;</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-Current" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Current</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Current</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-idx" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">idx</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">idx</span>: <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-list" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">list</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">list</span>: <span class="sig-type">List&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">List&lt;T&gt;</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-MoveNext" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">MoveNext</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">MoveNext</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
   <article class="decl" id="-option" data-kind="type">
     <div class="decl-header">
       <span class="kind-badge type">type</span>
@@ -7934,6 +9548,357 @@ body {
         <span class="variant-chip">Value</span>
         <span class="variant-chip">None</span>
       </div>
+    </div>
+  </article>
+  <article class="decl" id="-Stack" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Stack</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Stack</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(8)</span></h4>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>()</code></pre>
+  </article>
+  <article class="decl" id="-count" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">count</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">count</span>: <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Count" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Count</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Count</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-GetEnumerator" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">GetEnumerator</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">GetEnumerator</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">StackEnumerator&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">StackEnumerator&lt;T&gt;</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-items" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">items</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">items</span>: <span class="sig-type">T[]</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">T[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Peek" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Peek</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Peek</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Pop" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Pop</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Pop</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Push" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Push</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Push</span>(<span class="sig-pname">value</span>: <span class="sig-type">T</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>value</code></td>
+            <td class="param-type"><code>T</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-StackEnumerator" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">StackEnumerator</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">StackEnumerator</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <p class="summary">Enumerator for Stack&lt;T&gt;: walks the backing array from the top down.</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(5)</span></h4>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>(<span class="sig-pname">items</span>: <span class="sig-type">T[]</span>, <span class="sig-pname">count</span>: <span class="sig-type">int</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>items</code></td>
+            <td class="param-type"><code>T[]</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>count</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-Current" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Current</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Current</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-items" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">items</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">items</span>: <span class="sig-type">T[]</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">T[]</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-MoveNext" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">MoveNext</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">MoveNext</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-pos" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">pos</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">pos</span>: <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-Stream" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Stream</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Stream</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <div class="members">
+      <h4>Members <span class="member-count">(6)</span></h4>
+  <article class="decl" id="-Add" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Add</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Add</span>(<span class="sig-pname">value</span>: <span class="sig-type">T</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>value</code></td>
+            <td class="param-type"><code>T</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>()</code></pre>
+  </article>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>(<span class="sig-pname">data</span>: <span class="sig-type">List&lt;T&gt;</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>data</code></td>
+            <td class="param-type"><code>List&lt;T&gt;</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-Count" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Count</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Count</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-Data" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">Data</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">var</span> <span class="sig-name">Data</span>: <span class="sig-type">List&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">List&lt;T&gt;</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-GetEnumerator" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">GetEnumerator</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">GetEnumerator</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">StreamEnumerator&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">StreamEnumerator&lt;T&gt;</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-StreamEnumerator" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">StreamEnumerator</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">StreamEnumerator</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <p class="summary">Enumerator for Stream&lt;T&gt;: forwards the pattern calls to the backing</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(4)</span></h4>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>(<span class="sig-pname">inner</span>: <span class="sig-type">ListEnumerator&lt;T&gt;</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>inner</code></td>
+            <td class="param-type"><code>ListEnumerator&lt;T&gt;</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-Current" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Current</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Current</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-inner" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">inner</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">inner</span>: <span class="sig-type">ListEnumerator&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">ListEnumerator&lt;T&gt;</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-MoveNext" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">MoveNext</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">MoveNext</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
     </div>
   </article>
   </section>
@@ -7950,7 +9915,7 @@ body {
     <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">ManagedPtr</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
     <p class="summary">A managed pointer to an explicit, bound-checked block of typed elements,</p>
     <div class="members">
-      <h4>Members <span class="member-count">(11)</span></h4>
+      <h4>Members <span class="member-count">(12)</span></h4>
   <article class="decl" id="-__idx_get_0" data-kind="function">
     <div class="decl-header">
       <span class="kind-badge function">function</span>
@@ -8070,6 +10035,18 @@ body {
     <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Free</span>()</code></pre>
     <p class="summary">Releases the underlying native memory. The pointer is unusable after this.</p>
   </article>
+  <article class="decl" id="-GetEnumerator" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">GetEnumerator</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">GetEnumerator</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">ManagedPtrEnumerator&lt;T&gt;</span></code></pre>
+    <p class="summary">Enumerates the block&#39;s elements in index order, so both</p>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">ManagedPtrEnumerator&lt;T&gt;</code> </p>
+    </div>
+  </article>
   <article class="decl" id="-handle" data-kind="field">
     <div class="decl-header">
       <span class="kind-badge field">field</span>
@@ -8142,6 +10119,337 @@ body {
           </tr>
         </tbody>
       </table>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-ManagedPtrEnumerator" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">ManagedPtrEnumerator</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="type-params">&lt;T&gt;</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">ManagedPtrEnumerator</span><span class="sig-type-params">&lt;<span class="sig-type">T</span>&gt;</span></code></pre>
+    <p class="summary">Enumerator for ManagedPtr&lt;T&gt;: walks the block by index.</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(5)</span></h4>
+  <article class="decl" id="-constructor" data-kind="constructor">
+    <div class="decl-header">
+      <span class="kind-badge constructor">constructor</span>
+      <h3 class="decl-name">constructor</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">constructor</span>(<span class="sig-pname">ptr</span>: <span class="sig-type">ManagedPtr&lt;T&gt;</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>ptr</code></td>
+            <td class="param-type"><code>ManagedPtr&lt;T&gt;</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-Current" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Current</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">Current</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">T</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">T</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-idx" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">idx</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">idx</span>: <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-MoveNext" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">MoveNext</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">fn</span> <span class="sig-name">MoveNext</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">bool</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">bool</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-ptr" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">ptr</h3>
+    </div>
+    <pre class="signature"><code><span class="sig-kw">var</span> <span class="sig-name">ptr</span>: <span class="sig-type">ManagedPtr&lt;T&gt;</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">ManagedPtr&lt;T&gt;</code> </p>
+    </div>
+  </article>
+    </div>
+  </article>
+  </section>
+  <section class="ns-section">
+    <h2 class="namespace">ObjektRT.Testing</h2>
+  <article class="decl" id="-Assert" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">Assert</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">Assert</span></code></pre>
+    <p class="summary">Minimal assertion helpers. A failed assertion records failure count and</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(9)</span></h4>
+  <article class="decl" id="-EqualB" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">EqualB</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">EqualB</span>(<span class="sig-pname">actual</span>: <span class="sig-type">bool</span>, <span class="sig-pname">expected</span>: <span class="sig-type">bool</span>, <span class="sig-pname">message</span>: <span class="sig-type">string</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>actual</code></td>
+            <td class="param-type"><code>bool</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>expected</code></td>
+            <td class="param-type"><code>bool</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>message</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-EqualI" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">EqualI</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">EqualI</span>(<span class="sig-pname">actual</span>: <span class="sig-type">int</span>, <span class="sig-pname">expected</span>: <span class="sig-type">int</span>, <span class="sig-pname">message</span>: <span class="sig-type">string</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>actual</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>expected</code></td>
+            <td class="param-type"><code>int</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>message</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-EqualText" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">EqualText</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">EqualText</span>(<span class="sig-pname">actual</span>: <span class="sig-type">string</span>, <span class="sig-pname">expected</span>: <span class="sig-type">string</span>, <span class="sig-pname">message</span>: <span class="sig-type">string</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>actual</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>expected</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>message</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-Fail" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Fail</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Fail</span>(<span class="sig-pname">message</span>: <span class="sig-type">string</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>message</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-failureCount" data-kind="field">
+    <div class="decl-header">
+      <span class="kind-badge field">field</span>
+      <h3 class="decl-name">failureCount</h3>
+      <span class="modifiers">
+<span class="mod">public</span><span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-mod">static</span> <span class="sig-kw">static</span> <span class="sig-name">failureCount</span>: <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Type</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-FailureCount" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">FailureCount</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">FailureCount</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">int</span></code></pre>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">int</code> </p>
+    </div>
+  </article>
+  <article class="decl" id="-False" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">False</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">False</span>(<span class="sig-pname">condition</span>: <span class="sig-type">bool</span>, <span class="sig-pname">message</span>: <span class="sig-type">string</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>condition</code></td>
+            <td class="param-type"><code>bool</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>message</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+  <article class="decl" id="-Reset" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">Reset</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">Reset</span>()</code></pre>
+  </article>
+  <article class="decl" id="-True" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">True</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">True</span>(<span class="sig-pname">condition</span>: <span class="sig-type">bool</span>, <span class="sig-pname">message</span>: <span class="sig-type">string</span>)</code></pre>
+    <div class="params">
+      <h4>Parameters</h4>
+      <table class="param-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="param-name"><code>condition</code></td>
+            <td class="param-type"><code>bool</code></td>
+            <td class="param-desc"></td>
+          </tr>
+          <tr>
+            <td class="param-name"><code>message</code></td>
+            <td class="param-type"><code>string</code></td>
+            <td class="param-desc"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+    </div>
+  </article>
+  <article class="decl" id="-TestSuite" data-kind="contract">
+    <div class="decl-header">
+      <span class="kind-badge contract">contract</span>
+      <h3 class="decl-name">TestSuite</h3>
+      <span class="modifiers">
+<span class="mod">public</span>      </span>
+      <span class="extends">: Attribute</span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">public</span> <span class="sig-kw">Contract</span> <span class="sig-name">TestSuite</span></code></pre>
+    <p class="summary">Marks a contract as a test suite. No per-test attribute is required:</p>
+    <div class="members">
+      <h4>Members <span class="member-count">(1)</span></h4>
+  <article class="decl" id="-OnApply" data-kind="function">
+    <div class="decl-header">
+      <span class="kind-badge function">function</span>
+      <h3 class="decl-name">OnApply</h3>
+      <span class="modifiers">
+<span class="mod">static</span>      </span>
+    </div>
+    <pre class="signature"><code><span class="sig-mod">static</span> <span class="sig-kw">fn</span> <span class="sig-name">OnApply</span>() <span class="sig-arrow">-&gt;</span> <span class="sig-type">void</span></code></pre>
+    <div class="attributes">
+      <span class="attr">@CompileTime</span>
+    </div>
+    <div class="returns">
+      <h4>Returns</h4>
+      <p><code class="ret-type">void</code> </p>
     </div>
   </article>
     </div>

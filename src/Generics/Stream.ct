@@ -1,0 +1,46 @@
+namespace ObjektRT.std.Generics;
+
+// A growable sequence backed by List<T>. Iterable via the enumerator
+// pattern: GetEnumerator() delegates to the backing list's enumerator,
+// so `for (x in stream)` and `for (x : stream)` both work.
+Contract Stream<T> {
+    public Data: List<T>;
+
+    constructor() {
+        this.Data = new List<T>();
+    }
+
+    constructor(data: List<T>) {
+        this.Data = data;
+    }
+
+    fn Add(value: T) {
+        this.Data.Add(value);
+    }
+
+    fn Count() -> int {
+        return this.Data.Count();
+    }
+
+    fn GetEnumerator() -> StreamEnumerator<T> {
+        return new StreamEnumerator<T>(this.Data.GetEnumerator());
+    }
+}
+
+/// Enumerator for Stream<T>: forwards the pattern calls to the backing
+/// list's enumerator.
+Contract StreamEnumerator<T> {
+    private inner: ListEnumerator<T>;
+
+    constructor(inner: ListEnumerator<T>) {
+        this.inner = inner;
+    }
+
+    fn MoveNext() -> bool {
+        return this.inner.MoveNext();
+    }
+
+    fn Current() -> T {
+        return this.inner.Current();
+    }
+}

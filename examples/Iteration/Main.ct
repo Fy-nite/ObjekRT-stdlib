@@ -1,0 +1,74 @@
+import ObjektRT.std;
+import ObjektRT.std.Generics;
+import ObjektRT.std.Memory;
+import __builtin.std;
+
+/// Runtime check for enumerator-pattern iteration over the Contract-written
+/// collections. Compiles the real sources together with this Main (see
+/// contract.ctproj) and prints expected values for eyeball verification.
+Contract Program {
+    static fn Main() {
+        IO.Println("-- Iteration runtime check --");
+
+        var xs: List<int> = new List<int>();
+        xs.Add(1);
+        xs.Add(2);
+        xs.AddRange([3, 4]);
+        IO.Print("List: count=");
+        IO.Print(Convert.ToString(xs.Count()));
+        IO.Print(" first=");
+        IO.Print(Convert.ToString(xs.First()));
+        IO.Print(" last=");
+        IO.Println(Convert.ToString(xs.Last()));
+        IO.Print("for-in: ");
+        for (x in xs) { IO.Print(x); IO.Print(" "); }
+        IO.Println("");
+        IO.Print("foreach: ");
+        for (x : xs) { IO.Print(x); IO.Print(" "); }
+        IO.Println("");
+        IO.Print("ForEach: ");
+        xs.ForEach(fun v -> { IO.Print(v); IO.Print(" "); });
+        IO.Println("");
+        xs.RemoveAt(0);
+        IO.Print("after RemoveAt(0) count=");
+        IO.Println(Convert.ToString(xs.Count()));
+
+        var st: Stack<string> = new Stack<string>();
+        st.Push("a");
+        st.Push("b");
+        st.Push("c");
+        IO.Print("Stack: ");
+        for (s in st) { IO.Print(s); IO.Print(" "); }
+        IO.Println("");
+        IO.Println("Pop=" + st.Pop());
+        IO.Println("Peek=" + st.Peek());
+        IO.Println("count=" + Convert.ToString(st.Count()));
+
+        var stream: Stream<int> = new Stream<int>();
+        stream.Add(7);
+        stream.Add(8);
+        IO.Print("Stream: ");
+        for (v in stream) { IO.Print(v); IO.Print(" "); }
+        IO.Println("");
+
+        var m: ManagedPtr<int> = new ManagedPtr<int>(3);
+        m[0] = 42;
+        m[1] = 43;
+        m[2] = 44;
+        IO.Print("ManagedPtr: ");
+        for (v in m) { IO.Print(v); IO.Print(" "); }
+        IO.Println("");
+        m.Free();
+
+        var a: Vector2 = new Vector2(1, 2);
+        var b: Vector2 = new Vector2(10, 20);
+        var sum: Vector2 = Vector2.Add(a, b);
+        IO.Println("v2 add=" + Convert.ToString(sum.x) + "," + Convert.ToString(sum.y));
+        var prod: Vector2 = Vector2.Mul(new Vector2(1, 2), new Vector2(10, 20));
+        IO.Println("v2 mul=" + Convert.ToString(prod.x) + "," + Convert.ToString(prod.y));
+
+        var c3: Vector3 = new Vector3(1, 2, 3);
+        var sum3: Vector3 = Vector3.Add(c3, new Vector3(10, 20, 30));
+        IO.Println("v3 add=" + Convert.ToString(sum3.x) + "," + Convert.ToString(sum3.y) + "," + Convert.ToString(sum3.z));
+    }
+}

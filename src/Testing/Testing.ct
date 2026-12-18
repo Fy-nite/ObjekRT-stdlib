@@ -1,0 +1,113 @@
+namespace ObjektRT.Testing;
+import __builtin.std;
+import __builtin.compile;
+
+/// Minimal assertion helpers. A failed assertion records failure count and
+/// prints its message; the generated TestSuite runner checks the counter after
+/// each test so every test still runs.
+Contract Assert {
+    public static failureCount: int;
+
+    static fn Reset() {
+        failureCount = 0;
+    }
+
+    static fn FailureCount() -> int {
+        return failureCount;
+    }
+
+    static fn True(condition: bool, message: string) {
+        if (!condition) {
+            failureCount += 1;
+            IO.Println("assertion failed: " + message);
+        }
+    }
+
+    static fn False(condition: bool, message: string) {
+        if (condition) {
+            failureCount += 1;
+            IO.Println("assertion failed: " + message);
+        }
+    }
+
+    static fn EqualI(actual: int, expected: int, message: string) {
+        if (actual != expected) {
+            failureCount += 1;
+            IO.Println("assertion failed: " + message + " (expected " + Convert.ToString(expected) + ", got " + Convert.ToString(actual) + ")");
+        }
+    }
+
+    static fn EqualText(actual: string, expected: string, message: string) {
+        if (actual != expected) {
+            failureCount += 1;
+            IO.Println("assertion failed: " + message + " (expected \"" + expected + "\", got \"" + actual + "\")");
+        }
+    }
+
+    static fn EqualB(actual: bool, expected: bool, message: string) {
+        if (actual != expected) {
+            failureCount += 1;
+            IO.Println("assertion failed: " + message);
+        }
+    }
+
+    static fn Fail(message: string) {
+        failureCount += 1;
+        IO.Println("assertion failed: " + message);
+    }
+}
+
+/// Marks a contract as a test suite. No per-test attribute is required:
+/// every static zero-parameter method whose name starts with `test_` is
+/// discovered and run. `run_tests() -> int` returns the number of passing
+/// tests; a `Main` entry is generated when the suite has none, so running the
+/// file with `ccl` executes the suite and throws on any failure.
+Contract TestSuite : Attribute {
+    <CompileTime>
+    static fn OnApply() -> void {
+        if (Compile.TargetKind() != "contract") {
+            Compile.Error("TestSuite can only be applied to a contract");
+            return;
+        }
+
+        var suite = Compile.TargetName();
+        var methodCount = Compile.TargetMethodCount();
+        var testCount = 0;
+        var hasMain = false;
+        var body = "";
+
+        for (var i: int = 0; i < methodCount; i += 1) {
+            var name = Compile.TargetMethodName(i);
+            if (name == "Main") { hasMain = true; }
+            if (!Compile.TargetMethodIsStatic(i)) { continue; }
+            if (Compile.TargetMethodParameterCount(i) != 0) { continue; }
+            if (!String.StartsWith(name, "test_")) { continue; }
+
+            testCount += 1;
+            body = body + "var before_" + name + ": int = Assert.FailureCount();\n";
+            body = body + suite + "." + name + "();\n";
+            body = body + "if (Assert.FailureCount() == before_" + name + ") { passed += 1; IO.Println(\"PASS " + name + "\"); } else { failed += 1; IO.Println(\"FAIL " + name + "\"); }\n";
+        }
+
+        if (testCount == 0) {
+            Compile.Error("TestSuite requires at least one static zero-argument test_* method");
+            return;
+        }
+
+        var total = Convert.ToString(testCount);
+        var runSource = "static fn run_tests() -> int {\n";
+        runSource = runSource + "var passed: int = 0;\n";
+        runSource = runSource + "var failed: int = 0;\n";
+        runSource = runSource + "Assert.Reset();\n";
+        runSource = runSource + body;
+        runSource = runSource + "IO.Println(\"passed \" + Convert.ToString(passed) + \"/" + total + "\");\n";
+        runSource = runSource + "return passed;\n}";
+        Compile.EmitMember(runSource);
+
+        if (!hasMain) {
+            var mainSource = "static fn Main() { var passed: int = " + suite + ".run_tests(); ";
+            mainSource = mainSource + "if (passed != " + total + ") { throw \"test suite failed\"; } }";
+            Compile.EmitMember(mainSource);
+        }
+    }
+}

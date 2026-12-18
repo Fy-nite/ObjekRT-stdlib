@@ -1,9 +1,0 @@
-import "bin/ObjektRT.Core.orbt";
-
-/// Demo class to test Stdlib stuff. don't worry people of the documentation readers.
-Contract Program {
-    static fn Main() {
-        
-    }
-
-}

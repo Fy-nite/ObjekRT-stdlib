@@ -1,0 +1,17 @@
+{
+  "Name": "ObjektRT.Testing",
+  "Type": "lib",
+  "Sources": ["*.ct"],
+  "Namespace": "ObjektRT.Testing",
+  "Output": "bin",
+  "Version": "0.1.0",
+  "Author": "charlie-san, Finite",
+  "Description": "Convention-driven testing for Contract: Assert helpers and <TestSuite> with test_* discovery and generated runner",
+  "License": "MIT",
+  "Tags": [
+    "library",
+    "ObjektRT",
+    "testing"
+  ],
+  "Dependencies": null
+}
