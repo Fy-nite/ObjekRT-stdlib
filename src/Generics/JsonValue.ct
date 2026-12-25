@@ -1,0 +1,142 @@
+namespace ObjektRT.std.Generics;
+import __builtin.std;
+
+// Typed facade over a parsed JSON value. The parsed handle stays native
+// (Dict_n / List_n / scalar), so wrapping is zero-copy. Kind() tells which
+// family the value belongs to ("object", "array", "string", "number",
+// "bool", "null"); accessors read it with the matching shape.
+//
+//   var doc = JsonValue.Parse("{\"name\":\"Ada\",\"scores\":[3,5]}");
+//   IO.Println(doc.Get("name").AsString());       // Ada
+//   IO.Println(doc.Get("scores").At(1).AsInt());  // 5
+Contract JsonValue {
+    private value: object;
+    private kind: string;
+
+    constructor(value: object) {
+        this.value = value;
+        this.kind = Json.Kind(value);
+    }
+
+    static fn Parse(text: string) -> JsonValue {
+        return new JsonValue(Json.Parse(text));
+    }
+
+    /// Wraps an already-parsed native JSON handle.
+    static fn From(value: object) -> JsonValue {
+        return new JsonValue(value);
+    }
+
+    /// One of: object, array, string, number, bool, null.
+    fn Kind() -> string {
+        return this.kind;
+    }
+
+    fn IsNull() -> bool {
+        return this.kind == "null";
+    }
+
+    fn IsObject() -> bool {
+        return this.kind == "object";
+    }
+
+    fn IsArray() -> bool {
+        return this.kind == "array";
+    }
+
+    fn IsString() -> bool {
+        return this.kind == "string";
+    }
+
+    fn IsNumber() -> bool {
+        return this.kind == "number";
+    }
+
+    fn IsBool() -> bool {
+        return this.kind == "bool";
+    }
+
+    fn AsString() -> string {
+        return Json.AsString(this.value);
+    }
+
+    fn AsInt() -> int {
+        return Json.AsInt(this.value);
+    }
+
+    fn AsDouble() -> double {
+        return Json.AsDouble(this.value);
+    }
+
+    fn AsBool() -> bool {
+        return Json.AsBool(this.value);
+    }
+
+    /// Object member lookup. Missing keys wrap null, so IsNull() is true.
+    fn Get(key: string) -> JsonValue {
+        return new JsonValue(Dict_n.Get(this.value, key));
+    }
+
+    /// Sets an object member (creating or replacing the field).
+    fn Set(key: string, member: JsonValue) {
+        Dict_n.Set(this.value, key, member.Raw());
+    }
+
+    fn HasKey(key: string) -> bool {
+        if (!this.IsObject()) {
+            return false;
+        }
+        return Dict_n.ContainsKey(this.value, key);
+    }
+
+    /// Array element lookup.
+    fn At(index: int) -> JsonValue {
+        return new JsonValue(List_n.Get(this.value, index));
+    }
+
+    /// Number of array elements or object members (0 for scalars).
+    fn Count() -> int {
+        if (this.kind == "array") {
+            return List_n.Count(this.value);
+        }
+        if (this.kind == "object") {
+            return Dict_n.Count(this.value);
+        }
+        return 0;
+    }
+
+    /// Typed snapshot of an object's members.
+    fn AsDict() -> Dict<string, JsonValue> {
+        var result: Dict<string, JsonValue> = new Dict<string, JsonValue>();
+        if (this.kind == "object") {
+            var keys: object[] = Dict_n.Keys(this.value);
+            for (var i = 0; i < keys.Count; i += 1) {
+                var key: string = Convert.ToString(keys[i]);
+                result.Set(key, this.Get(key));
+            }
+        }
+        return result;
+    }
+
+    /// Typed snapshot of an array's elements.
+    fn AsList() -> List<JsonValue> {
+        var result: List<JsonValue> = new List<JsonValue>();
+        if (this.kind == "array") {
+            var n: int = List_n.Count(this.value);
+            for (var i = 0; i < n; i += 1) {
+                result.Add(this.At(i));
+            }
+        }
+        return result;
+    }
+
+    /// Serializes this value back to JSON text.
+    fn Serialize() -> string {
+        return Json.Serialize(this.value);
+    }
+
+    /// The underlying native JSON handle.
+    fn Raw() -> object {
+        return this.value;
+    }
+}

@@ -1,0 +1,85 @@
+namespace ObjektRT.std.Generics;
+import __builtin.std;
+
+// FIFO queue wrapping the low-level native Queue_n helper:
+//   var q: Queue<int> = new Queue<int>();
+//   q.Enqueue(1);
+//   q.Dequeue();
+// Iterable front-to-back via QueueEnumerator<T>.
+Contract Queue<T> {
+    private store: object;
+
+    constructor() {
+        this.store = Queue_n.Create();
+    }
+
+    /// Wraps an existing native queue handle without copying it.
+    constructor(store: object) {
+        this.store = store;
+    }
+
+    fn Enqueue(value: T) {
+        Queue_n.Enqueue(this.store, value);
+    }
+
+    fn Dequeue() -> T {
+        return Queue_n.Dequeue(this.store);
+    }
+
+    fn Peek() -> T {
+        return Queue_n.Peek(this.store);
+    }
+
+    fn Count() -> int {
+        return Queue_n.Count(this.store);
+    }
+
+    fn Contains(value: T) -> bool {
+        return Queue_n.Contains(this.store, value);
+    }
+
+    fn Clear() {
+        Queue_n.Clear(this.store);
+    }
+
+    /// Element at index in front-to-back order.
+    fn Get(index: int) -> T {
+        return Queue_n.Get(this.store, index);
+    }
+
+    /// Snapshot of all elements in front-to-back order.
+    fn ToArray() -> object[] {
+        return Queue_n.ToArray(this.store);
+    }
+
+    fn GetEnumerator() -> QueueEnumerator<T> {
+        return new QueueEnumerator<T>(this);
+    }
+
+    /// The underlying native queue handle (for host APIs expecting one).
+    fn Native() -> object {
+        return this.store;
+    }
+}
+
+/// Enumerator for Queue<T>: walks front-to-back with a count snapshot.
+Contract QueueEnumerator<T> {
+    private owner: Queue<T>;
+    private count: int;
+    private idx: int;
+
+    constructor(owner: Queue<T>) {
+        this.owner = owner;
+        this.count = owner.Count();
+        this.idx = 0 - 1;
+    }
+
+    fn MoveNext() -> bool {
+        this.idx = this.idx + 1;
+        return this.idx < this.count;
+    }
+
+    fn Current() -> T {
+        return this.owner.Get(this.idx);
+    }
+}

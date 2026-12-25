@@ -1,0 +1,84 @@
+namespace ObjektRT.std.Generics;
+import __builtin.std;
+
+// Set of unique elements wrapping the low-level native HashSet_n helper:
+//   var s: HashSet<string> = new HashSet<string>();
+//   s.Add("x");
+//   s.Contains("x");
+// Iterable in snapshot order via HashSetEnumerator<T>.
+Contract HashSet<T> {
+    private store: object;
+
+    constructor() {
+        this.store = HashSet_n.Create();
+    }
+
+    /// Wraps an existing native set handle without copying it.
+    constructor(store: object) {
+        this.store = store;
+    }
+
+    /// Inserts value; returns true when it was not already present.
+    fn Add(value: T) -> bool {
+        return HashSet_n.Add(this.store, value);
+    }
+
+    fn Contains(value: T) -> bool {
+        return HashSet_n.Contains(this.store, value);
+    }
+
+    /// Removes value; returns true when it was present.
+    fn Remove(value: T) -> bool {
+        return HashSet_n.Remove(this.store, value);
+    }
+
+    fn Count() -> int {
+        return HashSet_n.Count(this.store);
+    }
+
+    fn Clear() {
+        HashSet_n.Clear(this.store);
+    }
+
+    /// Element at index in snapshot order.
+    fn Get(index: int) -> T {
+        return HashSet_n.Get(this.store, index);
+    }
+
+    /// Snapshot of all elements.
+    fn ToArray() -> object[] {
+        return HashSet_n.ToArray(this.store);
+    }
+
+    fn GetEnumerator() -> HashSetEnumerator<T> {
+        return new HashSetEnumerator<T>(this);
+    }
+
+    /// The underlying native set handle (for host APIs expecting one).
+    fn Native() -> object {
+        return this.store;
+    }
+}
+
+/// Enumerator for HashSet<T>: walks the set in snapshot order with a
+/// count snapshot taken at creation.
+Contract HashSetEnumerator<T> {
+    private owner: HashSet<T>;
+    private count: int;
+    private idx: int;
+
+    constructor(owner: HashSet<T>) {
+        this.owner = owner;
+        this.count = owner.Count();
+        this.idx = 0 - 1;
+    }
+
+    fn MoveNext() -> bool {
+        this.idx = this.idx + 1;
+        return this.idx < this.count;
+    }
+
+    fn Current() -> T {
+        return this.owner.Get(this.idx);
+    }
+}

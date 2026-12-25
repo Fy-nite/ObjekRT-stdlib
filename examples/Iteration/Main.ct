@@ -1,6 +1,6 @@
-import ObjektRT.std;
 import ObjektRT.std.Generics;
 import ObjektRT.std.Memory;
+import ObjektRT.std.VectorMath;
 import __builtin.std;
 
 /// Runtime check for enumerator-pattern iteration over the Contract-written
@@ -29,6 +29,9 @@ Contract Program {
         IO.Print("ForEach: ");
         xs.ForEach(fun v -> { IO.Print(v); IO.Print(" "); });
         IO.Println("");
+        var reduced: int = xs.Reduce(fun (acc, x) -> acc + x, 0);
+        IO.Print("Reduce: ");
+        IO.Println(Convert.ToString(reduced));
         xs.RemoveAt(0);
         IO.Print("after RemoveAt(0) count=");
         IO.Println(Convert.ToString(xs.Count()));

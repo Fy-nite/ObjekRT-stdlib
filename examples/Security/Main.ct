@@ -1,4 +1,4 @@
-import ObjektRT.std;
+import ObjektRT.std.Security;
 import __builtin.std;
 
 /// Known-answer runtime check for the ObjektRT.std.Security library.

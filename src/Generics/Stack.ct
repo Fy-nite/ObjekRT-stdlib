@@ -1,61 +1,62 @@
 namespace ObjektRT.std.Generics;
 import __builtin.std;
 
-// LIFO stack. Iterable: enumerates from the top of the stack down
-// (most recently pushed first), like .NET's Stack<T> — so both
+// LIFO stack backed by List<T>. Iterable: enumerates from the top of the
+// stack down (most recently pushed first), like .NET's Stack<T>, so both
 // `for (x in stack)` and `for (x : stack)` work via the pattern.
 Contract Stack<T> {
-    private items: T[];
-    private count: int;
+    private items: List<T>;
 
     constructor() {
-        this.items = new T[16];
-        this.count = 0;
+        this.items = new List<T>();
     }
 
     fn Push(value: T) {
-        if (this.count == this.items.Count) {
-            var newlen: int = this.items.Count * 2;
-            var newarr: T[] = new T[newlen];
-            Array.Copy(this.items, 0, newarr, 0, this.count);
-            this.items = newarr;
-        }
-        this.items[this.count] = value;
-        this.count += 1;
+        this.items.Add(value);
     }
 
     fn Pop() -> T {
-        if (this.count == 0) {
+        if (this.items.Count() == 0) {
             throw "empty stack";
         }
-        this.count = this.count - 1;
-        return this.items[this.count];
+        var last = this.items.Count() - 1;
+        var value = this.items.Get(last);
+        this.items.RemoveAt(last);
+        return value;
     }
 
     fn Peek() -> T {
-        if (this.count == 0) {
+        if (this.items.Count() == 0) {
             throw "empty stack";
         }
-        return this.items[this.count - 1];
+        return this.items.Get(this.items.Count() - 1);
     }
 
     fn Count() -> int {
-        return this.count;
+        return this.items.Count();
+    }
+
+    fn Contains(value: T) -> bool {
+        return this.items.Contains(value);
+    }
+
+    fn Clear() {
+        this.items.Clear();
     }
 
     fn GetEnumerator() -> StackEnumerator<T> {
-        return new StackEnumerator<T>(this.items, this.count);
+        return new StackEnumerator<T>(this.items, this.items.Count());
     }
 }
 
-/// Enumerator for Stack<T>: walks the backing array from the top down.
+/// Enumerator for Stack<T>: walks the backing list from the top down.
 /// The element count is snapshotted at creation (pushing during
 /// enumeration does not affect the walk).
 Contract StackEnumerator<T> {
-    private items: T[];
+    private items: List<T>;
     private pos: int;
 
-    constructor(items: T[], count: int) {
+    constructor(items: List<T>, count: int) {
         this.items = items;
         this.pos = count;
     }
@@ -67,6 +68,6 @@ Contract StackEnumerator<T> {
     }
 
     fn Current() -> T {
-        return this.items[this.pos];
+        return this.items.Get(this.pos);
     }
 }

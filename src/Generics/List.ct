@@ -1,53 +1,55 @@
 namespace ObjektRT.std.Generics;
 import __builtin.std;
-// Type-safe generic list contract.
+
+// Type-safe generic list contract. The backing store is the low-level
+// native List_n helper; code uses this Contract type like any other
+// contract:
+//   var xs: List<int> = new List<int>();
+//   xs.Add(1);
+//   xs[0] = 2;
+//   for (x in xs) { ... }
 // Materialized at runtime: List<int>, List<string>, etc.
 // Iterable: implements the enumerator pattern (GetEnumerator ->
 // ListEnumerator<T>), so `for (x in list)` and `for (x : list)` work
 // through the compiler's pattern-based foreach, like any user type.
 Contract List<T> {
-    private items: T[];
-    private count: int;
+    private store: object;
 
     constructor() {
-        this.items = new T[64];
-        this.count = 0;
+        this.store = List_n.Create();
+    }
+
+    /// Wraps an existing native list handle (e.g. the array returned by a
+    /// host API such as Json.Parse) without copying it.
+    constructor(store: object) {
+        this.store = store;
     }
 
     fn Get(index: int) -> T {
-        return this[index];
+        return List_n.Get(this.store, index);
     }
 
     fn Set(index: int, value: T) {
-        this[index] = value;
+        List_n.Set(this.store, index, value);
     }
 
     this(index: int) -> T {
         get {
-            return this.items[index];
+            return List_n.Get(this.store, index);
         }
         set {
-            this.items[index] = value;
+            List_n.Set(this.store, index, value);
         }
     }
 
-    fn Print()
-    {
-        for (var i = 0; i < this.count; i += 1)
-        {
-            IO.Println(Convert.ToString(items[i]));
+    fn Print() {
+        for (var i = 0; i < this.Count(); i += 1) {
+            IO.Println(Convert.ToString(this.Get(i)));
         }
     }
 
     fn Add(value: T) {
-        if (this.count == this.items.Count) {
-            var newlen: int = this.items.Count * 2;
-            var newarr: T[] = new T[newlen];
-            Array.Copy(this.items, 0, newarr, 0, this.count);
-            this.items = newarr;
-        }
-        this.items[this.count] = value;
-        this.count += 1;
+        List_n.Add(this.store, value);
     }
 
     fn AddRange(values: T[]) {
@@ -57,14 +59,23 @@ Contract List<T> {
     }
 
     fn Count() -> int {
-        return this.count;
+        return List_n.Count(this.store);
+    }
+
+    fn Contains(value: T) -> bool {
+        return List_n.Contains(this.store, value);
+    }
+
+    fn IndexOf(value: T) -> int {
+        return List_n.IndexOf(this.store, value);
     }
 
     fn RemoveAt(index: int) {
-        for (var i = index; i < this.count - 1; i = i + 1) {
-            this.items[i] = this.items[i + 1];
-        }
-        this.count = this.count - 1;
+        List_n.RemoveAt(this.store, index);
+    }
+
+    fn Clear() {
+        List_n.Clear(this.store);
     }
 
     fn First() -> T {
@@ -72,16 +83,83 @@ Contract List<T> {
     }
 
     fn Last() -> T {
-        return Get(this.count - 1);
+        return Get(this.Count() - 1);
     }
 
     fn ForEach(action: (T) -> void) {
-        for (var i = 0; i < this.count; i += 1) {
-            action(this.items[i]);
+        for (var i = 0; i < this.Count(); i += 1) {
+            action(this.Get(i));
         }
+    }
+
+    /// Maps every element through transform into a new List<R>.
+    /// Monomorphized per concrete R so the result is a real List<R>.
+    fn Map<R>(transform: (T) -> R) -> List<R> {
+        var result: List<R> = new List<R>();
+        for (var i = 0; i < this.Count(); i += 1) {
+            result.Add(transform(this.Get(i)));
+        }
+        return result;
+    }
+
+    /// Keeps the elements for which predicate returns true, in order.
+    fn Filter(predicate: (T) -> bool) -> List<T> {
+        var result: List<T> = new List<T>();
+        for (var i = 0; i < this.Count(); i += 1) {
+            var item = this.Get(i);
+            if (predicate(item)) {
+                result.Add(item);
+            }
+        }
+        return result;
+    }
+
+    /// Folds left to right: acc = reducer(acc, item), starting from initial.
+    fn Reduce<R>(reducer: (R, T) -> R, initial: R) -> R {
+        var acc: R = initial;
+        for (var i = 0; i < this.Count(); i += 1) {
+            acc = reducer(acc, this.Get(i));
+        }
+        return acc;
+    }
+
+    /// True when predicate holds for at least one element.
+    fn Any(predicate: (T) -> bool) -> bool {
+        for (var i = 0; i < this.Count(); i += 1) {
+            if (predicate(this.Get(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// True when predicate holds for every element (vacuously true when empty).
+    fn All(predicate: (T) -> bool) -> bool {
+        for (var i = 0; i < this.Count(); i += 1) {
+            if (!predicate(this.Get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /// Returns the first element matching predicate, or throws when none does.
+    fn Find(predicate: (T) -> bool) -> T {
+        for (var i = 0; i < this.Count(); i += 1) {
+            var item = this.Get(i);
+            if (predicate(item)) {
+                return item;
+            }
+        }
+        throw "no matching element";
     }
 
     fn GetEnumerator() -> ListEnumerator<T> {
         return new ListEnumerator<T>(this);
+    }
+
+    /// The underlying native list handle (for host APIs expecting one).
+    fn Native() -> object {
+        return this.store;
     }
 }

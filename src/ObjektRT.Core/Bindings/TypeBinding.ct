@@ -36,7 +36,7 @@ Contract TypeBinding {
 
     private static fn EnsureRegistry() {
         if (registry == null) {
-            registry = Dict.Create();
+            registry = Dict_n.Create();
         }
     }
 
@@ -49,21 +49,21 @@ Contract TypeBinding {
     static fn Bind(target: Type, method: string, handler: object) {
         EnsureRegistry();
         let k = Key(target, method);
-        Dict.Set(registry, k, handler);
+        Dict_n.Set(registry, k, handler);
     }
 
     /// Remove the binding for `target#method`. Returns true if a binding was removed.
     static fn Unbind(target: Type, method: string) -> bool {
         EnsureRegistry();
         let k = Key(target, method);
-        return Dict.Remove(registry, k);
+        return Dict_n.Remove(registry, k);
     }
 
     /// True when `target` has a bound handler for `method` (checks both Contract and C# registries).
     static fn HasBinding(target: Type, method: string) -> bool {
         EnsureRegistry();
         let k = Key(target, method);
-        if (Dict.ContainsKey(registry, k)) {
+        if (Dict_n.ContainsKey(registry, k)) {
             return true;
         }
         // Also check C# side bindings (keyed by the type's full name)
@@ -104,7 +104,7 @@ Contract TypeBinding {
     static fn TryInvoke(target: Type, instance: object, method: string, args: object[]) -> object {
         EnsureRegistry();
         let k = Key(target, method);
-        let handler = Dict.Get(registry, k);
+        let handler = Dict_n.Get(registry, k);
         if (handler != null) {
             return InvokeHandler(handler, instance, args);
         }

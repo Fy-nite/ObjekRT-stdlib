@@ -1,4 +1,4 @@
-namespace std.Generics;
+namespace ObjektRT.std.Generics;
 
 type Result<V,E>
 {

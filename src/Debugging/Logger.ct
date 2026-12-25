@@ -1,4 +1,4 @@
-namespace ObjektRT.Std;
+namespace ObjektRT.std.Debugging;
 
 Contract Logger<T> {
     static Instance: Logger<T>;

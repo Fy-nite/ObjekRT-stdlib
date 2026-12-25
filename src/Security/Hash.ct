@@ -1,4 +1,4 @@
-namespace ObjektRT.std;
+namespace ObjektRT.std.Security;
 import __builtin.std;
 
 /// SHA-256 / SHA-512 hashing, pure `CLRImport` facades over
@@ -21,12 +21,12 @@ Contract Hash {
         return Sha512.HashData(data);
     }
 
-    /// SHA-256 of a UTF-8 string, as lowercase hex.
+    /// SHA-256 of a UTF-8 string, as uppercase hex.
     static fn SHA256Hex(s: string) -> string {
         return HexText.ToHexString(Sha256.HashData(Convert.ToUTF8Bytes(s)));
     }
 
-    /// SHA-512 of a UTF-8 string, as lowercase hex.
+    /// SHA-512 of a UTF-8 string, as uppercase hex.
     static fn SHA512Hex(s: string) -> string {
         return HexText.ToHexString(Sha512.HashData(Convert.ToUTF8Bytes(s)));
     }
@@ -41,14 +41,14 @@ Contract Hash {
         return Sha512.HashData(Convert.ToUTF8Bytes(s));
     }
 
-    /// True when the SHA-256 digest of `s` equals the supplied lowercase hex.
+    /// True when the SHA-256 digest of `s` equals the supplied hex.
     /// Compares decoded bytes in constant time.
     static fn VerifySHA256(s: string, hex: string) -> bool {
         var expected: byte[] = HexText.FromHexString(hex);
         return TimingSafe.Equals(SHA256Bytes(s), expected);
     }
 
-    /// True when the SHA-512 digest of `s` equals the supplied lowercase hex.
+    /// True when the SHA-512 digest of `s` equals the supplied hex.
     static fn VerifySHA512(s: string, hex: string) -> bool {
         var expected: byte[] = HexText.FromHexString(hex);
         return TimingSafe.Equals(SHA512Bytes(s), expected);

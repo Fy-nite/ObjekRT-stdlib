@@ -1,0 +1,30 @@
+namespace ObjektRT.std.Generics;
+
+// Bridges the native JSON values (Json.Parse returns raw Dict_n / List_n
+// handles, and Json.Serialize expects the same) with the typed Contract
+// collections:
+//
+//   var obj = JsonValues.AsDict(Json.Parse("{\"name\":\"Ada\"}"));
+//   IO.Println(obj.Get("name"));              // Ada
+//   IO.Println(Json.Serialize(JsonValues.ToNativeDict(obj)));
+//
+// Wrapping is unchecked and zero-copy: the handle must really be the
+// matching native shape (a dictionary for AsDict, a list for AsList),
+// otherwise calls fail at runtime.
+Contract JsonValues {
+    static fn AsDict(handle: object) -> Dict<string, object> {
+        return new Dict<string, object>(handle);
+    }
+
+    static fn AsList(handle: object) -> List<object> {
+        return new List<object>(handle);
+    }
+
+    static fn ToNativeDict(value: Dict<string, object>) -> object {
+        return value.Native();
+    }
+
+    static fn ToNativeList(value: List<object>) -> object {
+        return value.Native();
+    }
+}

@@ -1,4 +1,6 @@
+namespace ObjektRT.Core.Builder;
 import __builtin.std;
+import ObjektRT.std.Generics;
 import "AstNodes.ct";
 Contract IRBuilder {
     public Module: ModuleNode;

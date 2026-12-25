@@ -1,0 +1,106 @@
+namespace ObjektRT.std.Generics;
+import __builtin.std;
+
+// Contract-based dictionary. The backing store is the low-level native
+// Dict_n helper; code uses this Contract type like any other contract:
+//   var d: Dict<string, int> = new Dict<string, int>();
+//   d["a"] = 1;
+//   d.Add("b", 2);
+//   for (k, v in d) { ... }
+Contract Dict<K, V> {
+    private store: object;
+
+    constructor() {
+        this.store = Dict_n.Create();
+    }
+
+    /// Wraps an existing native dictionary handle (e.g. the object returned
+    /// by a host API such as Json.Parse) without copying it.
+    constructor(store: object) {
+        this.store = store;
+    }
+
+    fn Set(key: K, value: V) {
+        Dict_n.Set(this.store, key, value);
+    }
+
+    fn Add(key: K, value: V) {
+        Dict_n.Set(this.store, key, value);
+    }
+
+    fn Get(key: K) -> V {
+        return Dict_n.Get(this.store, key);
+    }
+
+    fn ContainsKey(key: K) -> bool {
+        return Dict_n.ContainsKey(this.store, key);
+    }
+
+    fn Remove(key: K) -> bool {
+        return Dict_n.Remove(this.store, key);
+    }
+
+    fn Count() -> int {
+        return Dict_n.Count(this.store);
+    }
+
+    fn Clear() {
+        Dict_n.Clear(this.store);
+    }
+
+    fn Keys() -> object[] {
+        return Dict_n.Keys(this.store);
+    }
+
+    fn Values() -> object[] {
+        return Dict_n.Values(this.store);
+    }
+
+    fn TryGetValue(key: K) -> object[] {
+        return Dict_n.TryGetValue(this.store, key);
+    }
+
+    this(key: K) -> V {
+        get {
+            return Dict_n.Get(this.store, key);
+        }
+        set {
+            Dict_n.Set(this.store, key, value);
+        }
+    }
+
+    fn GetEnumerator() -> DictEnumerator<K, V> {
+        return new DictEnumerator<K, V>(this);
+    }
+
+    /// The underlying native dictionary handle (for host APIs expecting one).
+    fn Native() -> object {
+        return this.store;
+    }
+}
+
+/// Enumerator for Dict<K, V>: walks the keys snapshot and yields a
+/// KeyValuePair<K, V> per entry, so both `for (k, v in d)` and
+/// `for (pair in d)` work through the normal pattern protocol.
+Contract DictEnumerator<K, V> {
+    private owner: Dict<K, V>;
+    private keys: object[];
+    private idx: int;
+
+    constructor(owner: Dict<K, V>) {
+        this.owner = owner;
+        this.keys = owner.Keys();
+        this.idx = 0 - 1;
+    }
+
+    fn MoveNext() -> bool {
+        this.idx = this.idx + 1;
+        return this.idx < this.keys.Count;
+    }
+
+    fn Current() -> KeyValuePair<K, V> {
+        var key: K = this.keys[this.idx];
+        var value: V = this.owner.Get(key);
+        return new KeyValuePair<K, V>(key, value);
+    }
+}

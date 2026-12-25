@@ -1,5 +1,0 @@
-namespace ObjektRT.std.Generics;
-Contract HashMap<T>
-{
-
-}

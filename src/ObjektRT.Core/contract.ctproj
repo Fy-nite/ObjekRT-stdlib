@@ -1,7 +1,8 @@
 {
   "Name": "ObjektRT.Core",
   "Type": "lib",
-  "Sources": ["Builder/Type.ct", "Bindings/TypeBinding.ct", "Bindings/DateTime.ct","Bindings/DateTime.ct","Builder/IRBuilder.ct","Bindings/AstNodes.ct"],
+  "Sources": ["Builder/Type.ct", "Bindings/TypeBinding.ct", "Bindings/DateTime.ct", "Builder/AstNodes.ct", "Builder/IRBuilder.ct"],
+  "ImportRoots": [".."],
   "Namespace": "ObjektRT.Core",
   "Output": "bin",
   "Version": "0.1.0",
